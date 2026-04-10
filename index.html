@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MRCM Digital New Year</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&family=Noto+Sans+Tamil:wght@400;700&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #FF6B35;
+  --secondary: #F7931E;
+  --accent: #FFD23F;
+  --dark: #1a1a2e;
+  --light: #fff;
+  --gradient: linear-gradient(135deg, #FF6B35 0%, #F7931E 50%, #FFD23F 100%);
+  --glass: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif;
+  background: var(--dark);
+  min-height: 100vh;
+  color: var(--light);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Background Animation */
+.bg-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-item {
+  position: absolute;
+  font-size: 2.5rem;
+  opacity: 0.08;
+  animation: float 25s infinite ease-in-out;
+}
+
+.floating-item:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+.floating-item:nth-child(2) { top: 20%; right: 10%; animation-delay: 5s; }
+.floating-item:nth-child(3) { top: 60%; left: 8%; animation-delay: 10s; }
+.floating-item:nth-child(4) { top: 80%; right: 15%; animation-delay: 15s; }
+.floating-item:nth-child(5) { top: 40%; left: 85%; animation-delay: 20s; }
+.floating-item:nth-child(6) { top: 70%; left: 50%; animation-delay: 8s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-40px) rotate(8deg); }
+}
+
+/* Fireworks Canvas */
+#fireworks {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Navigation */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(26, 26, 46, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.logo img {
+  height: 45px;
+  width: auto;
+  filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.4));
+}
+
+.logo span {
+  font-weight: 700;
+  font-size: 1.1rem;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-menu a {
+  color: var(--light);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-menu a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gradient);
+  transition: width 0.3s ease;
+}
+
+.nav-menu a:hover {
+  color: var(--accent);
+}
+
+.nav-menu a:hover::after {
+  width: 100%;
+}
+
+.music-btn {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  color: var(--light);
+  padding: 0.7rem 1.2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.music-btn:hover {
+  background: var(--gradient);
+  color: var(--dark);
+  border-color: transparent;
+}
+
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.mobile-toggle span {
+  width: 25px;
+  height: 3px;
+  background: var(--light);
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 8rem 5% 4rem;
+  z-index: 2;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  margin-bottom: 2rem;
+  color: var(--accent);
+  font-size: 0.95rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 210, 63, 0.3); }
+  50% { box-shadow: 0 0 20px 5px rgba(255, 210, 63, 0); }
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 600px;
+  margin-bottom: 3rem;
+}
+
+/* CTA Buttons - Now First */
+.cta-group {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 4rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  padding: 1.1rem 2.5rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: var(--gradient);
+  color: var(--dark);
+  box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(255, 107, 53, 0.5);
+}
+
+.btn-secondary {
+  background: var(--glass);
+  color: var(--light);
+  border: 2px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+/* Countdown Section - After Buttons */
+.countdown-section {
+  width: 100%;
+  max-width: 800px;
+}
+
+.countdown-box {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 2.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.countdown-label {
+  font-size: 0.9rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.time-unit {
+  background: var(--gradient);
+  border-radius: 20px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.time-value {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1;
+}
+
+.time-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--dark);
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 0.5rem;
+}
+
+/* Leaderboard Section */
+.leaderboard-section {
+  position: relative;
+  padding: 6rem 5%;
+  z-index: 2;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-header h2 {
+  font-size: 2.5rem;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.section-header p {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.leaderboard-card {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.leaderboard-header {
+  display: grid;
+  grid-template-columns: 80px 1fr 100px 100px;
+  padding: 1.2rem 2rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.leaderboard-list {
+  list-style: none;
+}
+
+.leaderboard-item {
+  display: grid;
+  grid-template-columns: 80px 1fr 100px 100px;
+  padding: 1.2rem 2rem;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.leaderboard-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.leaderboard-item:last-child {
+  border-bottom: none;
+}
+
+.rank {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.rank.gold { color: #FFD700; text-shadow: 0 0 20px rgba(255, 215, 0, 0.4); }
+.rank.silver { color: #C0C0C0; }
+.rank.bronze { color: #CD7F32; }
+
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.player-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--dark);
+  font-size: 0.9rem;
+}
+
+.player-details h4 {
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.player-details span {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.score {
+  text-align: right;
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.trend {
+  text-align: right;
+  font-size: 1.2rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.empty-state-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+/* Footer */
+.footer {
+  position: relative;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  padding: 4rem 5% 2rem;
+  z-index: 2;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand h3 {
+  font-size: 1.5rem;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+
+.footer-brand p {
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.8;
+}
+
+.footer-links h4 {
+  color: var(--accent);
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.footer-links a {
+  display: block;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  margin-bottom: 0.8rem;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-logo {
+  height: 50px;
+  opacity: 0.7;
+  margin-bottom: 1rem;
+  transition: opacity 0.3s ease;
+}
+
+.footer-logo:hover {
+  opacity: 1;
+}
+
+.footer-bottom p {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.9rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .nav-menu {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: rgba(26, 26, 46, 0.98);
+    flex-direction: column;
+    padding: 2rem;
+    gap: 1.5rem;
+    transform: translateY(-150%);
+    transition: transform 0.3s ease;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .nav-menu.active {
+    transform: translateY(0);
+  }
+  
+  .mobile-toggle {
+    display: flex;
+  }
+  
+  .mobile-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  
+  .mobile-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+  
+  .mobile-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+  }
+  
+  .hero {
+    padding-top: 6rem;
+  }
+  
+  .countdown-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+  }
+  
+  .time-unit {
+    padding: 1rem 0.5rem;
+  }
+  
+  .time-value {
+    font-size: 1.8rem;
+  }
+  
+  .leaderboard-header,
+  .leaderboard-item {
+    grid-template-columns: 50px 1fr 80px;
+    padding: 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .leaderboard-header span:nth-child(4),
+  .trend {
+    display: none;
+  }
+  
+  .player-avatar {
+    width: 35px;
+    height: 35px;
+    font-size: 0.8rem;
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+  }
+  
+  .btn {
+    padding: 1rem 2rem;
+    font-size: 0.95rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Background -->
+<div class="bg-animation">
+  <div class="floating-item">🪔</div>
+  <div class="floating-item">🌸</div>
+  <div class="floating-item">🎯</div>
+  <div class="floating-item">🎊</div>
+  <div class="floating-item">🏮</div>
+  <div class="floating-item">✨</div>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <div class="logo">
+    <img src="images/log.png" alt="Logo" onerror="this.style.display='none'">
+    <span>MRCM Digital New Year</span>
+  </div>
+  
+  <ul class="nav-menu" id="navMenu">
+    <li><a href="#home">Home</a></li>
+    <li><a href="game.html">Games</a></li>
+    <li><a href="#leaderboard">Leaderboard</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  
+  <button class="music-btn" id="musicBtn">
+    <span>🔊</span>
+    <span class="music-text">Music</span>
+  </button>
+  
+  <div class="mobile-toggle" id="mobileToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <div class="badge">
+    <span>🌞</span>
+    Sinhala & Tamil New Year Festival 2026
+    <span>🌞</span>
+  </div>
+  
+  <h1>Avurudu Game Arena</h1>
+  <p>Experience traditional New Year games reimagined for the digital age</p>
+  
+  <!-- CTA Buttons FIRST -->
+  <div class="cta-group">
+    <a href="game.html" class="btn btn-primary">
+      🎮 Play Games
+    </a>
+    <a href="#leaderboard" class="btn btn-secondary">
+      🏆 View Rankings
+    </a>
+  </div>
+  
+  <!-- Countdown AFTER buttons -->
+  <div class="countdown-section">
+    <div class="countdown-box">
+      <div class="countdown-label">⏰ Next Tuesday Countdown (April 14, 2026)</div>
+      <div class="countdown-grid">
+        <div class="time-unit">
+          <span class="time-value" id="days">00</span>
+          <span class="time-label">Days</span>
+        </div>
+        <div class="time-unit">
+          <span class="time-value" id="hours">00</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <div class="time-unit">
+          <span class="time-value" id="minutes">00</span>
+          <span class="time-label">Minutes</span>
+        </div>
+        <div class="time-unit">
+          <span class="time-value" id="seconds">00</span>
+          <span class="time-label">Seconds</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Leaderboard Section -->
+<section class="leaderboard-section" id="leaderboard">
+  <div class="section-header">
+    <h2>🏆 Leaderboard 🏆</h2>
+    <p>Top players competing for glory</p>
+  </div>
+  
+  <div class="leaderboard-card">
+    <div class="leaderboard-header">
+      <span>Rank</span>
+      <span>Player</span>
+      <span>Score</span>
+      <span>Trend</span>
+    </div>
+    <ul class="leaderboard-list" id="leaderboardList">
+      <!-- Populated by JavaScript -->
+    </ul>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h3>🌞 MRCM Digital New Year</h3>
+      <p>Celebrating the Sinhala & Tamil New Year with modern digital experiences while preserving our rich cultural heritage. Join the competition and make this Avurudu unforgettable!</p>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="game.html">🎮 Play Games</a>
+      <a href="#leaderboard">🏆 Leaderboard</a>
+      <a href="#rules">📜 Rules</a>
+    </div>
+    <div class="footer-links">
+      <h4>Contact</h4>
+      <a href="mailto:ict@mrcm.edu.lk">📧 ict@mrcm.edu.lk</a>
+      <a href="#">📍 MRCM School</a>
+      <a href="#">🇱🇰 Sri Lanka</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <img src="images/ictlogo.png" alt="ICT Society" class="footer-logo" onerror="this.style.display='none'">
+    <p>Powered by MRCM ICT Society | © 2026 All Rights Reserved</p>
+  </div>
+</footer>
+
+<script>
+// Countdown to Tuesday, April 14, 2026
+function updateCountdown() {
+  const now = new Date();
+  const target = new Date('2026-04-14T00:00:00');
+  const diff = target - now;
+  
+  if (diff > 0) {
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+    
+    document.getElementById('days').textContent = String(days).padStart(2, '0');
+    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+  }
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// Fireworks Animation
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+class Particle {
+  constructor(x, y, color) {
+    this.x = x;
+    this.y = y;
+    this.color = color;
+    this.velocity = {
+      x: (Math.random() - 0.5) * 8,
+      y: (Math.random() - 0.5) * 8
+    };
+    this.alpha = 1;
+    this.decay = Math.random() * 0.02 + 0.01;
+  }
+  
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = this.alpha;
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+  
+  update() {
+    this.velocity.y += 0.1;
+    this.x += this.velocity.x;
+    this.y += this.velocity.y;
+    this.alpha -= this.decay;
+  }
+}
+
+class Firework {
+  constructor() {
+    this.x = Math.random() * canvas.width;
+    this.y = canvas.height;
+    this.targetY = Math.random() * canvas.height * 0.4;
+    this.velocity = { x: 0, y: -Math.random() * 3 - 4 };
+    this.color = `hsl(${Math.random() * 60 + 15}, 100%, 60%)`;
+    this.particles = [];
+    this.exploded = false;
+  }
+  
+  draw() {
+    if (!this.exploded) {
+      ctx.fillStyle = this.color;
+      ctx.fillRect(this.x, this.y, 4, 10);
+    }
+    this.particles.forEach(p => p.draw());
+  }
+  
+  update() {
+    if (!this.exploded) {
+      this.y += this.velocity.y;
+      if (this.y <= this.targetY) {
+        this.explode();
+      }
+    }
+    this.particles.forEach((p, i) => {
+      p.update();
+      if (p.alpha <= 0) this.particles.splice(i, 1);
+    });
+  }
+  
+  explode() {
+    this.exploded = true;
+    for (let i = 0; i < 40; i++) {
+      this.particles.push(new Particle(this.x, this.y, this.color));
+    }
+  }
+}
+
+const fireworks = [];
+
+function animate() {
+  ctx.fillStyle = 'rgba(26, 26, 46, 0.1)';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+  if (Math.random() < 0.03) fireworks.push(new Firework());
+  
+  fireworks.forEach((f, i) => {
+    f.update();
+    f.draw();
+    if (f.exploded && f.particles.length === 0) fireworks.splice(i, 1);
+  });
+  
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+// Mobile Menu Toggle
+const mobileToggle = document.getElementById('mobileToggle');
+const navMenu = document.getElementById('navMenu');
+
+mobileToggle.addEventListener('click', () => {
+  mobileToggle.classList.toggle('active');
+  navMenu.classList.toggle('active');
+});
+
+// Close menu when clicking links
+document.querySelectorAll('.nav-menu a').forEach(link => {
+  link.addEventListener('click', () => {
+    mobileToggle.classList.remove('active');
+    navMenu.classList.remove('active');
+  });
+});
+
+// Load Leaderboard from localStorage (shared with game page)
+function loadLeaderboard() {
+  const list = document.getElementById('leaderboardList');
+  const data = JSON.parse(localStorage.getItem('mrcmLeaderboard') || '[]');
+  
+  if (data.length === 0) {
+    list.innerHTML = `
+      <li class="empty-state">
+        <div class="empty-state-icon">🎮</div>
+        <p>No scores yet! Be the first to play.</p>
+      </li>
+    `;
+    return;
+  }
+  
+  // Sort by total score
+  data.sort((a, b) => b.total - a.total);
+  
+  list.innerHTML = data.slice(0, 10).map((player, index) => {
+    const rank = index + 1;
+    const rankClass = rank === 1 ? 'gold' : rank === 2 ? 'silver' : rank === 3 ? 'bronze' : '';
+    const initials = player.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+    const trend = rank <= 3 ? '📈' : '➡️';
+    
+    return `
+      <li class="leaderboard-item">
+        <span class="rank ${rankClass}">${rank <= 3 ? ['🥇', '🥈', '🥉'][rank - 1] : rank}</span>
+        <div class="player-info">
+          <div class="player-avatar">${initials}</div>
+          <div class="player-details">
+            <h4>${player.name}</h4>
+            <span>Class ${player.class}</span>
+          </div>
+        </div>
+        <span class="score">${player.total.toLocaleString()}</span>
+        <span class="trend">${trend}</span>
+      </li>
+    `;
+  }).join('');
+}
+
+loadLeaderboard();
+
+// Refresh leaderboard every 5 seconds
+setInterval(loadLeaderboard, 5000);
+
+// Music Toggle
+const musicBtn = document.getElementById('musicBtn');
+let musicPlaying = false;
+musicBtn.addEventListener('click', () => {
+  musicPlaying = !musicPlaying;
+  musicBtn.innerHTML = musicPlaying ? 
+    '<span>🔇</span><span class="music-text">Muted</span>' : 
+    '<span>🔊</span><span class="music-text">Music</span>';
+});
+</script>
+
+</body>
+</html>
